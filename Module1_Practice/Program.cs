@@ -1,27 +1,114 @@
-var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddControllersWithViews();
 
-var app = builder.Build();
-
-// Configure the HTTP request pipeline.
-if (!app.Environment.IsDevelopment())
+class Vehicle
 {
-    app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-    app.UseHsts();
+    public string mark;
+    public string model;
+    public int year;
+
+    
+
+    public void EngineStart()
+    {
+        Console.WriteLine("Engine started");
+    }
+
+    public void EngineStop()
+    {
+        Console.WriteLine(" Engine stopped");
+    }
 }
 
-app.UseHttpsRedirection();
-app.UseStaticFiles();
 
-app.UseRouting();
+class Car : Vehicle
+{
+    public int doors;
+    public string transmission;
 
-app.UseAuthorization();
+    public Car(){}
+    public Car(int doors, string transmission)
+        
+    {
+        this.doors = doors;
+        this.transmission = transmission;
+    }
 
-app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    
+}
 
-app.Run();
+class Motorcycle : Vehicle
+{
+    public string bodyType;
+    public bool hasBox;
+
+    public Motorcycle( string bodyType, bool hasBox)
+        
+    {
+        this.bodyType = bodyType;
+        this.hasBox = hasBox;
+    }
+
+    
+}
+
+
+class Garage
+{
+    private List<Vehicle> garages = new List<Vehicle>();
+
+    
+
+    public void AddVehicle(Vehicle garage)
+    {
+        garages.Add(garage);
+        Console.WriteLine("added to garage");
+    }
+
+    public void RemoveVehicle(Vehicle garage)
+    {
+        garages.Remove(garage);
+        Console.WriteLine("removed from garage");
+    }
+
+    public List<Vehicle> GetVehicles()
+    {
+        return garages;
+    }
+}
+
+class Fleet
+{
+    private List<Garage> garages = new List<Garage>();
+
+    public void AddGarage(Garage garage)
+    {
+        garages.Add(garage);
+        Console.WriteLine("Garage added to fleet");
+    }
+
+    public void RemoveGarage(Garage garage)
+    {
+        garages.Remove(garage);
+        Console.WriteLine("Garage removed from fleet");
+    }
+}
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        Car car1 = new Car(4, "Civic");
+        Motorcycle moto1 = new Motorcycle("Sport", false);
+
+        Garage garage1 = new Garage();
+        garage1.AddVehicle(car1);
+        garage1.AddVehicle(moto1);
+
+        Fleet fleet = new Fleet();
+        fleet.AddGarage(garage1);
+
+        car1.EngineStart();
+        moto1.EngineStart();
+
+    }
+}
