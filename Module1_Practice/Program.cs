@@ -6,7 +6,13 @@ class Vehicle
     public string model;
     public int year;
 
-    
+    public Vehicle(string mark, string model, int year)
+    {
+        this.mark = mark;
+        this.model = model;
+        this.year = year;
+    }
+
 
     public void EngineStart()
     {
@@ -25,15 +31,15 @@ class Car : Vehicle
     public int doors;
     public string transmission;
 
-    public Car(){}
-    public Car(int doors, string transmission)
-        
+    public Car(string mark, string model, int year, int doors, string transmission)
+    : base(mark, model, year)
     {
         this.doors = doors;
         this.transmission = transmission;
     }
 
-    
+
+
 }
 
 class Motorcycle : Vehicle
@@ -41,14 +47,15 @@ class Motorcycle : Vehicle
     public string bodyType;
     public bool hasBox;
 
-    public Motorcycle( string bodyType, bool hasBox)
-        
+    public Motorcycle(string mark, string model, int year, string bodyType, bool hasBox)
+    : base(mark, model, year)
     {
         this.bodyType = bodyType;
         this.hasBox = hasBox;
     }
 
-    
+
+
 }
 
 
@@ -91,14 +98,29 @@ class Fleet
         garages.Remove(garage);
         Console.WriteLine("Garage removed from fleet");
     }
+
+    public Vehicle FindVehicle(string model)
+    {
+        foreach (var garage in garages)
+        {
+            foreach (var vehicle in garage.GetVehicles())
+            {
+                if (vehicle.model == model)
+                    return vehicle;
+            }
+        }
+        return null;
+    }
+
+
 }
 
 class Program
 {
     static void Main(string[] args)
     {
-        Car car1 = new Car(4, "Civic");
-        Motorcycle moto1 = new Motorcycle("Sport", false);
+        Car car1 = new Car("Honda", "Civic", 2020, 4, "Automatic");
+        Motorcycle moto1 = new Motorcycle("Yamaha", "R1", 2022, "Sport", false);
 
         Garage garage1 = new Garage();
         garage1.AddVehicle(car1);
@@ -107,8 +129,8 @@ class Program
         Fleet fleet = new Fleet();
         fleet.AddGarage(garage1);
 
-        car1.EngineStart();
-        moto1.EngineStart();
-
+        garage1.RemoveVehicle(car1);
+        fleet.RemoveGarage(garage1);
     }
 }
+
